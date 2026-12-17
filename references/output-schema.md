@@ -1,6 +1,6 @@
 # 输出规范：字段清单、JSON Schema 与合法性硬规则
 
-> 本文件是 `writing-style-profiler` v4.0 输出「作者风格画像 JSON」的唯一结构依据。
+> 本文件是 `writing-style-analyzer` v4.0 输出「作者风格画像 JSON」的唯一结构依据。
 > 对应机器校验脚本：`scripts/validate_profile.py`。示例：`examples/sample-output.json`。
 
 ---
@@ -145,7 +145,7 @@
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/xiaoliang2021/writing-style-profiler/",
+  "$id": "https://github.com/xiaoliang2021/writing-style-analyzer/",
   "title": "作者风格画像",
   "type": "object",
   "additionalProperties": false,

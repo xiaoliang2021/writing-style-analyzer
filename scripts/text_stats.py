@@ -160,7 +160,7 @@ def main(argv=None) -> int:
         return 0
 
     out = {
-        "工具": "writing-style-profiler/scripts/text_stats.py",
+        "工具": "writing-style-analyzer/scripts/text_stats.py",
         "说明": "字数=去空白字符数(含标点)；短句≤12字，长句≥40字；高频片段未分词，仅供参考。",
         "文件": [
             {"文件": r["文件"], "标题": r["标题"], "文本量化": r["文本量化"], "高频片段": r["高频片段"]}

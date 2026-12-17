@@ -1,8 +1,10 @@
-# writing-style-profiler · 多篇文章风格分析与模仿系统
+# writing-style-analyzer · 多篇文章文风分析与仿写系统（AI Skill）
 
 > 把同一作者的 3-5 篇文章，变成一份可复用、可校验的「作者风格模型」：结构化画像 JSON + 模仿指南 + 速查卡，并能按这份模型仿写新文章、回测仿得像不像。
 >
 > 一个 AI Skill（适用于 WorkBuddy、Claude Code 等支持 `SKILL.md` 的智能体）。纯提示词与方法论，两个可选脚本只依赖 Python 标准库。
+>
+> 旧仓库名 `writing-style-profiler` 已更名为 `writing-style-analyzer`，旧链接由 GitHub 自动跳转。
 
 > **致谢**：本项目的分析维度、分析原则与 JSON 结构模板，来自微信公众号「网罗灯下黑」分享的分析与模板；本 skill 是在此基础上重构、补全并开发完成的。详见文末[致谢](#致谢)。
 
@@ -44,35 +46,35 @@
 
 **方式 A：网页下载 ZIP（推荐，不需要 Git）**
 
-1. 打开仓库主页：<https://github.com/xiaoliang2021/writing-style-profiler>
+1. 打开仓库主页：<https://github.com/xiaoliang2021/writing-style-analyzer>
 2. 点右上角绿色的 **Code** 按钮，选 **Download ZIP**；
-3. 在「下载」文件夹里右键解压，得到 `writing-style-profiler-main` 文件夹；
-4. 把它重命名为 `writing-style-profiler`（去掉 `-main`，方便后续识别）。
+3. 在「下载」文件夹里右键解压，得到 `writing-style-analyzer-main` 文件夹；
+4. 把它重命名为 `writing-style-analyzer`（去掉 `-main`，方便后续识别）。
 
 **方式 B：用 Git 克隆（装了 Git 的人，以后一条命令升级）**
 
 ```bash
 # macOS / Linux / Windows 的 Git Bash
 mkdir -p ~/.workbuddy/skills && cd ~/.workbuddy/skills
-git clone https://github.com/xiaoliang2021/writing-style-profiler.git
+git clone https://github.com/xiaoliang2021/writing-style-analyzer.git
 ```
 
 ```powershell
 # Windows PowerShell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.workbuddy\skills" | Out-Null
 Set-Location "$env:USERPROFILE\.workbuddy\skills"
-git clone https://github.com/xiaoliang2021/writing-style-profiler.git
+git clone https://github.com/xiaoliang2021/writing-style-analyzer.git
 ```
 
 **方式 C：用 GitHub CLI（已登录 `gh` 的人）**
 
 ```bash
-gh repo clone xiaoliang2021/writing-style-profiler ~/.workbuddy/skills/writing-style-profiler
+gh repo clone xiaoliang2021/writing-style-analyzer ~/.workbuddy/skills/writing-style-analyzer
 ```
 
 ### 步骤 2：放进技能目录
 
-把整个 `writing-style-profiler` 文件夹复制或移动到对应宿主的技能目录。目录不存在就自己新建一个同名文件夹。
+把整个 `writing-style-analyzer` 文件夹复制或移动到对应宿主的技能目录。目录不存在就自己新建一个同名文件夹。
 
 | 宿主 | 用户级（所有对话都能用） | 项目级（只对当前项目生效） |
 | --- | --- | --- |
@@ -84,7 +86,7 @@ gh repo clone xiaoliang2021/writing-style-profiler ~/.workbuddy/skills/writing-s
 
 **用鼠标放（不碰命令行）：**
 
-- **Windows**：打开文件资源管理器，在地址栏输入 `%USERPROFILE%\.workbuddy` 回车；没有 `skills` 文件夹就新建一个，然后把 `writing-style-profiler` 整个文件夹拖进去。
+- **Windows**：打开文件资源管理器，在地址栏输入 `%USERPROFILE%\.workbuddy` 回车；没有 `skills` 文件夹就新建一个，然后把 `writing-style-analyzer` 整个文件夹拖进去。
 - **macOS**：在访达按 `Command + Shift + G`，输入 `~/.workbuddy/skills` 回车（没有就先按上面的表格建好目录），再把文件夹拖进去。
 
 **用命令行放（Windows PowerShell，假设解压后的文件夹在「下载」里）：**
@@ -93,14 +95,14 @@ gh repo clone xiaoliang2021/writing-style-profiler ~/.workbuddy/skills/writing-s
 # 目标目录不存在时先创建
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.workbuddy\skills" | Out-Null
 # 移动并改名（如目标已存在旧版，先删旧的或手动覆盖）
-Move-Item "$env:USERPROFILE\Downloads\writing-style-profiler-main" "$env:USERPROFILE\.workbuddy\skills\writing-style-profiler"
+Move-Item "$env:USERPROFILE\Downloads\writing-style-analyzer-main" "$env:USERPROFILE\.workbuddy\skills\writing-style-analyzer"
 ```
 
-放好之后，目录结构必须是下面这样——**`SKILL.md` 要直接躺在 `writing-style-profiler` 文件夹里**：
+放好之后，目录结构必须是下面这样——**`SKILL.md` 要直接躺在 `writing-style-analyzer` 文件夹里**：
 
 ```text
 .workbuddy/skills/
-└── writing-style-profiler/
+└── writing-style-analyzer/
     ├── SKILL.md          ← 主入口，直接在这一层
     ├── references/…
     ├── examples/…
@@ -109,7 +111,7 @@ Move-Item "$env:USERPROFILE\Downloads\writing-style-profiler-main" "$env:USERPRO
 
 最常见的两种放错方式，装完一定要对照检查：
 
-- ❌ 多套了一层：`.workbuddy/skills/writing-style-profiler/writing-style-profiler/SKILL.md`
+- ❌ 多套了一层：`.workbuddy/skills/writing-style-analyzer/writing-style-analyzer/SKILL.md`
 - ❌ 拆散了：把 `SKILL.md`、`references` 直接散在 `.workbuddy/skills/` 下面
 
 ### 步骤 3：确认装好了
@@ -118,7 +120,7 @@ Move-Item "$env:USERPROFILE\Downloads\writing-style-profiler-main" "$env:USERPRO
 2. 新开对话，直接用一句人话测试：
 
    ```text
-   用 writing-style-profiler 帮我分析这篇短文的风格：……
+   用 writing-style-analyzer 帮我分析这篇短文的风格：……
    ```
 
    能看到它开始读 `SKILL.md`、按步骤输出分析计划，就说明装好了。也可以不提名字，直接说「帮我分析文风」——描述里的触发词会自动命中。
@@ -126,12 +128,12 @@ Move-Item "$env:USERPROFILE\Downloads\writing-style-profiler-main" "$env:USERPRO
 
    ```bash
    # macOS / Linux / Git Bash
-   ls ~/.workbuddy/skills/writing-style-profiler/SKILL.md
+   ls ~/.workbuddy/skills/writing-style-analyzer/SKILL.md
    ```
 
    ```powershell
    # Windows PowerShell
-   Test-Path "$env:USERPROFILE\.workbuddy\skills\writing-style-profiler\SKILL.md"   # 返回 True 即到位
+   Test-Path "$env:USERPROFILE\.workbuddy\skills\writing-style-analyzer\SKILL.md"   # 返回 True 即到位
    ```
 
 ### 步骤 4（可选）：让统计与校验脚本也能跑
@@ -152,7 +154,7 @@ Move-Item "$env:USERPROFILE\Downloads\writing-style-profiler-main" "$env:USERPRO
 | --- | --- |
 | **升级（ZIP 安装）** | 重新下载最新 ZIP，解压后覆盖原文件夹（自己另存的画像文件不受影响） |
 | **升级（Git 安装）** | 进入技能文件夹执行 `git pull` |
-| **卸载** | 直接删除 `writing-style-profiler` 文件夹，重启宿主 |
+| **卸载** | 直接删除 `writing-style-analyzer` 文件夹，重启宿主 |
 | **查看当前版本** | 打开文件夹里的 `VERSION`，或看 [`CHANGELOG.md`](CHANGELOG.md) |
 
 ---
@@ -205,7 +207,7 @@ D:\文章\a.md、D:\文章\b.md、D:\文章\c.md
 **模板 A · 粘贴文本**
 
 ```text
-用 writing-style-profiler 技能，分析下面 4 篇文章的作者风格。
+用 writing-style-analyzer 技能，分析下面 4 篇文章的作者风格。
 请输出：① 人类可读摘要；② 完整画像 JSON（同时保存为 D:\风格\作者名-画像.json）；
 ③ 模仿速查卡；④ 按技能规则做一次自检。
 
@@ -219,7 +221,7 @@ D:\文章\a.md、D:\文章\b.md、D:\文章\c.md
 **模板 B · 本地文件**
 
 ```text
-用 writing-style-profiler 技能，分析这 4 个文件的作者风格（都是同一位作者）：
+用 writing-style-analyzer 技能，分析这 4 个文件的作者风格（都是同一位作者）：
 D:\文章\a.md、D:\文章\b.md、D:\文章\c.md、D:\文章\d.md
 请把完整画像 JSON 保存到 D:\风格\作者名-画像.json，并输出摘要与速查卡。
 ```
@@ -227,7 +229,7 @@ D:\文章\a.md、D:\文章\b.md、D:\文章\c.md、D:\文章\d.md
 **模板 C · 只要画像核心，不要长篇大论**
 
 ```text
-用 writing-style-profiler 分析 D:\文章\a.md 到 d.md 的文风，
+用 writing-style-analyzer 分析 D:\文章\a.md 到 d.md 的文风，
 直接存成 D:\风格\作者名-画像.json，摘要压到 10 行以内。
 ```
 
@@ -246,7 +248,7 @@ D:\文章\a.md、D:\文章\b.md、D:\文章\c.md、D:\文章\d.md
 想严格一点，把摘要、原文和画像放在同一目录，跑一次校验（把文件名换成你自己的）：
 
 ```bash
-cd ~/.workbuddy/skills/writing-style-profiler
+cd ~/.workbuddy/skills/writing-style-analyzer
 python scripts/validate_profile.py D:/风格/作者名-画像.json \
     --samples D:/文章/a.md D:/文章/b.md D:/文章/c.md D:/文章/d.md
 ```
@@ -317,7 +319,7 @@ python scripts/validate_profile.py D:/风格/作者名-画像.json \
 **先跑一遍自带示例确认环境正常**：
 
 ```bash
-cd writing-style-profiler
+cd writing-style-analyzer
 python scripts/text_stats.py examples/samples/article1.md examples/samples/article2.md
 python scripts/validate_profile.py examples/sample-output.json \
     --samples examples/samples/article1.md examples/samples/article2.md
@@ -328,7 +330,7 @@ python scripts/validate_profile.py examples/sample-output.json \
 
 | 我想…… | 直接这么说 |
 | --- | --- |
-| 生成风格画像 | 「用 writing-style-profiler 分析这几篇文章的风格，存成画像 JSON」+ 文章 / 路径 / 链接 |
+| 生成风格画像 | 「用 writing-style-analyzer 分析这几篇文章的风格，存成画像 JSON」+ 文章 / 路径 / 链接 |
 | 只要一页速查卡 | 「按这个画像给我一张写作速查卡，不要完整 JSON」 |
 | 按画像写新文章 | 「按这份风格画像，写一篇关于 ×× 的文章，×× 字」 |
 | 检查画像是否合格 | 「用校验脚本检查 D:\风格\作者名-画像.json 并修正报错」 |
@@ -417,7 +419,7 @@ Claude、GPT、Gemini、DeepSeek、通义千问、Kimi 等平台的**当前旗�
 ## 八、目录结构
 
 ```text
-writing-style-profiler/
+writing-style-analyzer/
 ├── SKILL.md                        # 主入口：触发边界、7 步流程、输出硬规则、合规声明
 ├── README.md                       # 本文件（安装教程 + 使用教程 + 模型建议）
 ├── CHANGELOG.md                    # 版本变更记录
@@ -447,7 +449,7 @@ writing-style-profiler/
 
 | 技能 | 负责 | 与本技能的关系 |
 | --- | --- | --- |
-| **writing-style-profiler**（本技能） | 风格画像、模仿指南、按画像仿写、回测 | — |
+| **writing-style-analyzer**（本技能） | 风格画像、模仿指南、按画像仿写、回测 | — |
 | human-writing | 中文成稿的活人感、去 AI 味、改稿 | 仿写成稿后可叠加其规则做润色 |
 | chinese-novelist | 中文小说分章创作 | 不重叠；它做长篇虚构，本技能只做文风分析 |
 
@@ -456,7 +458,7 @@ writing-style-profiler/
 ## 十、常见问题
 
 **Q：装完在对话里没反应、没触发？**
-按顺序查：① 是否**重启或新开了对话**（旧对话不会重新扫描技能）；② `SKILL.md` 是否直接位于技能目录下的 `writing-style-profiler` 文件夹里，没有多套一层、没有散放；③ 对话里明确点名 `writing-style-profiler` 试一次；④ WorkBuddy 与 Claude Code 的技能目录不是同一个，装在了 A 就要在 A 里用。
+按顺序查：① 是否**重启或新开了对话**（旧对话不会重新扫描技能）；② `SKILL.md` 是否直接位于技能目录下的 `writing-style-analyzer` 文件夹里，没有多套一层、没有散放；③ 对话里明确点名 `writing-style-analyzer` 试一次；④ WorkBuddy 与 Claude Code 的技能目录不是同一个，装在了 A 就要在 A 里用。
 
 **Q：只有 1 篇文章能做吗？**
 能，但开头会明确告知「单篇无法做跨文本验证」，`证据充分度` 标「低」，恒定特征只作候选。建议 3-5 篇。

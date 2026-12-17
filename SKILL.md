@@ -1,5 +1,5 @@
 ---
-name: writing-style-profiler
+name: writing-style-analyzer
 description: 分析同一作者的多篇文章（建议 3-5 篇），交叉验证提取恒定风格特征与主题适应特征，产出结构化风格画像 JSON、模仿指南与速查卡，并可据此仿写新主题文章或做风格保真度回测。触发词：分析文风、写作风格分析、模仿某人笔法、仿写、风格提取、文风画像、拆解作者风格、按这个风格写一篇、多篇文章风格对比、学习某人的写作方式。不适用：单篇文章的润色/改写/去 AI 味（用 human-writing）、小说分章创作（用 chinese-novelist）、作者身份鉴定或学术查重。
 version: 4.0.0
 license: MIT
